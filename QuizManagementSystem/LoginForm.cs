@@ -21,7 +21,7 @@ namespace QuizManagementSystem
         private void btnLogin_Click(object sender, EventArgs e)
         {
             var userName = "admin";
-            var pass = "!234";
+            var pass = "@1234";
             var userType = "Admin";
 
             if(tbUserName.Text.Trim() == userName.Trim() 
