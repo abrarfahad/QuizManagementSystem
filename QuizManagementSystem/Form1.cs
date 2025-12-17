@@ -10,11 +10,40 @@ using System.Windows.Forms;
 
 namespace QuizManagementSystem
 {
-    public partial class Form1 : Form
+    public partial class Dashboard : Form
     {
-        public Form1()
+        public Dashboard()
         {
             InitializeComponent();
+            //button1.Click += btnSaveInfo_Click;
+        }
+
+        private void btnSaveInfo_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show($"Your Name is :{tbName.Text} " +
+                $"and Student ID is {tbStudentID.Text}, Gender: Male :{rbMale.Checked}, Female: {rbFemale.Checked}" +
+                $"\nFootball:{cbFootball.Checked}, Cricket:{cbCricket.Checked}, Walking:{cbWalking.Checked}");
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            getLCBSelectedItem(clbHobby);
+            
+        }
+
+        private void Dashboard_Load(object sender, EventArgs e)
+        {
+            //clbHobby.SelectionMode = SelectionMode.MultiSimple;
+        }
+
+        void getLCBSelectedItem(CheckedListBox checkedListBox)
+        {
+            var selectedItems = $"{checkedListBox.CheckedItems.Count} Item(s) checked\n ";
+            foreach (var item in checkedListBox.CheckedItems)
+            {
+                selectedItems += item.ToString() + ", ";
+            }
+            MessageBox.Show(selectedItems);
         }
     }
 }
